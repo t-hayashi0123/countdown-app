@@ -42,10 +42,18 @@ newgrp docker
 # countdown-appフォルダに移動
 cd /home/tatsuji/workspace/countdown-app
 
-# Dockerコンテナをビルド＆起動
-docker-compose up -d
+# Dockerコンテナをビルド＆起動（sudoが必要な場合）
+sudo /usr/local/bin/docker-compose up -d
 
 # コンテナが起動したか確認
+sudo docker ps
+```
+
+または、dockerグループに追加済みの場合：
+
+```bash
+cd /home/tatsuji/workspace/countdown-app
+docker-compose up -d
 docker ps
 ```
 
@@ -66,13 +74,13 @@ docker ps
 
 ```bash
 # コンテナを停止
-docker-compose down
+sudo /usr/local/bin/docker-compose down
 
 # コンテナを再開
-docker-compose up -d
+sudo /usr/local/bin/docker-compose up -d
 
 # ログを確認
-docker-compose logs -f
+sudo /usr/local/bin/docker-compose logs -f
 ```
 
 ## 使い方
