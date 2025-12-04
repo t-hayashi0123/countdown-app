@@ -157,6 +157,7 @@ function createCountdownCard(exam) {
         <div class="countdown-exam-name">${exam.name}</div>
         <div class="countdown-timer ${isPassed ? 'countdown-passed' : ''}">
             <div class="countdown-unit">
+                <div class="countdown-label">後</div>
                 <div class="countdown-number">${Math.max(0, days)}</div>
                 <div class="countdown-label">日</div>
             </div>
