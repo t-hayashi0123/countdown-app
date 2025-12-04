@@ -178,8 +178,8 @@ body {
 
 .countdown-container {
     display: grid;
-    /* 常に縦並びにして、2つ目が1つ目の下に表示されるようにする */
-    grid-template-columns: 1fr;
+    /* 2列レイアウト（横に2つ、最大4個表示） */
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
@@ -192,7 +192,7 @@ body {
 }
 
 .countdown-date {
-    color: #666;
+    color: #000;
     font-size: 18px;
     margin-bottom: 10px;
 }
@@ -253,13 +253,6 @@ body {
     letter-spacing: 2px;
 }
 
-.daily-message {
-    color: #000;
-    font-weight: 600;
-    font-size: 18px;
-    line-height: 1.6;
-}
-
 /* モバイル対応 */
 @media (max-width: 600px) {
     .container {
@@ -275,14 +268,10 @@ body {
     }
 
     .countdown-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .countdown-number {
         font-size: 48px;
-    }
-
-    .daily-message {
-        font-size: 16px;
     }
 }

@@ -118,8 +118,8 @@ function updateDisplay() {
         return examDate >= today;
     });
     
-    // 最初の2個を表示
-    const displayExams = activeExams.slice(0, 2);
+    // 最初の4個を表示（2列 x 2段）
+    const displayExams = activeExams.slice(0, 4);
     
     container.innerHTML = '';
     
@@ -144,11 +144,9 @@ function createCountdownCard(exam) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     
-    // カウントダウン計算
+    // カウントダウン計算（日数のみ）
     const diff = examDate - today;
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
     
     const isPassed = diff < 0;
     
@@ -161,14 +159,6 @@ function createCountdownCard(exam) {
             <div class="countdown-unit">
                 <div class="countdown-number">${Math.max(0, days)}</div>
                 <div class="countdown-label">日</div>
-            </div>
-            <div class="countdown-unit">
-                <div class="countdown-number">${Math.max(0, hours)}</div>
-                <div class="countdown-label">時</div>
-            </div>
-            <div class="countdown-unit">
-                <div class="countdown-number">${Math.max(0, minutes)}</div>
-                <div class="countdown-label">分</div>
             </div>
         </div>
     `;
