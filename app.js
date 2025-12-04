@@ -1,36 +1,4 @@
-// 30個の大学受験応援メッセージ
-const DAILY_MESSAGES = [
-    "毎日の積み重ねが合格につながります。今日も一歩前へ！",
-    "君ならできる。不安なときは、これまでの努力を思い出そう。",
-    "試験本番まであと少し。最後の追い込み、頑張ろう！",
-    "合格を信じて、最後までやり抜こう。",
-    "疲れたときは、将来の自分の笑顔を想像してみて。",
-    "いま苦しいのは、成長している証。その先には必ず光がある。",
-    "得意な教科から。焦らず、マイペースで進もう。",
-    "昨日の君より、今日の君が強くなっている。",
-    "試験は君の実力を示す舞台。緊張するのは当たり前。",
-    "合格に必要なのは、完璧さじゃなく、続けることだ。",
-    "朝日を見ると、新しい一日が始まる。新しい可能性が広がる。",
-    "応援してくれる人たちのことを思い出して、頑張ろう。",
-    "得意じゃない分野こそ、伸びしろがある。チャンスだ。",
-    "試験当日も、いつもの自分を信じて。",
-    "後悔しない選択をするために、今やるべきことをやろう。",
-    "君の努力は絶対に無駄にはならない。必ず実を結ぶ。",
-    "疲れたら休もう。でも休んだら、また立ち上がろう。",
-    "合格という目標に向かって、毎日が大事なステップ。",
-    "自分を信じられるのは、自分だけ。自分を応援しよう。",
-    "困難な時ほど、工夫の余地がある。ピンチはチャンス。",
-    "試験が終わったら、笑顔で『頑張った』って言えるように。",
-    "今のしんどさが、将来の強みに変わる日まで、頑張ろう。",
-    "合格への道は、一歩一歩。焦らず、着実に進もう。",
-    "君の可能性は、無限大だ。試験はその一部に過ぎない。",
-    "朝起きたら、今日も『絶対に合格する』と言い聞かせよう。",
-    "失敗が怖いなら、失敗から学ぶ準備をしよう。",
-    "試験日まで、毎日が君を強くしている。信じて進もう。",
-    "得点を1点でも多く取ることを意識しよう。ちりつもだ。",
-    "君が頑張ったその先には、必ず輝く未来がある。",
-    "最後の最後まで、諦めたら試合終了。最後まで走り抜こう！"
-];
+// (TODAY'S_MESSAGE removed)
 
 // ストレージキー
 const STORAGE_KEY = 'countdown_exams';
@@ -188,8 +156,6 @@ function updateDisplay() {
         container.appendChild(card);
     });
     
-    // TODAY'S MESSAGEを更新
-    updateDailyMessage();
 }
 
 // カウントダウンカードを作成
@@ -254,11 +220,4 @@ function formatExamDateWithDay(dateStr) {
     const dayOfWeek = getDayOfWeek(date);
     return `${dateStr} (${dayOfWeek})`;
 }
-
-// TODAY'S MESSAGEを更新
-function updateDailyMessage() {
-    const today = new Date();
-    const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
-    const messageIndex = dayOfYear % DAILY_MESSAGES.length;
-    document.getElementById('dailyMessage').textContent = DAILY_MESSAGES[messageIndex];
-}
+// (TODAY'S_MESSAGE functions removed)
