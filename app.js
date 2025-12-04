@@ -40,6 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
     loadExams();
     updateDisplay();
     setupFormListener();
+    setupToggleListener();
     // 1分ごとに更新
     setInterval(updateDisplay, 60000);
 });
@@ -51,6 +52,29 @@ function setupFormListener() {
         e.preventDefault();
         addExam();
     });
+}
+
+// トグルリスナー設定
+function setupToggleListener() {
+    const toggleBtn = document.getElementById('toggleFormBtn');
+    const formSection = document.getElementById('formSection');
+    
+    if (!toggleBtn || !formSection) return;
+    toggleBtn.addEventListener('click', function() {
+        toggleForm();
+    });
+}
+
+// グローバルなトグル関数（onclickフォールバック用）
+function toggleForm() {
+    var toggleBtn = document.getElementById('toggleFormBtn');
+    var formSection = document.getElementById('formSection');
+    if (!toggleBtn || !formSection) return;
+    var current = window.getComputedStyle(formSection).display;
+    var isHidden = current === 'none';
+    formSection.style.display = isHidden ? 'block' : 'none';
+    // 矢印は表示時に下向き、非表示時は右向き
+    toggleBtn.textContent = isHidden ? '登録フォーム ▼' : '登録フォーム ▶';
 }
 
 // 試験を追加
@@ -117,8 +141,9 @@ function loadExams() {
     
     exams.forEach(exam => {
         const li = document.createElement('li');
+        const dateWithDay = formatExamDateWithDay(exam.date);
         li.innerHTML = `
-            <span>${exam.date} - ${exam.name}</span>
+            <span>${dateWithDay} - ${exam.name}</span>
             <button class="btn-delete" onclick="deleteExam(${exam.id})">削除</button>
         `;
         examList.appendChild(li);
@@ -148,8 +173,8 @@ function updateDisplay() {
         return examDate >= today;
     });
     
-    // 最初の2～3個（実際は表示する個数分）を表示
-    const displayExams = activeExams.slice(0, 3);
+    // 最初の2個を表示
+    const displayExams = activeExams.slice(0, 2);
     
     container.innerHTML = '';
     
@@ -176,8 +201,6 @@ function createCountdownCard(exam) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     
-    const dateStr = formatDate(today);
-    
     // カウントダウン計算
     const diff = examDate - today;
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -186,8 +209,10 @@ function createCountdownCard(exam) {
     
     const isPassed = diff < 0;
     
+    const dateWithDay = formatExamDateWithDay(exam.date);
+    
     card.innerHTML = `
-        <div class="countdown-date">${exam.date}</div>
+        <div class="countdown-date">${dateWithDay}</div>
         <div class="countdown-exam-name">${exam.name}</div>
         <div class="countdown-timer ${isPassed ? 'countdown-passed' : ''}">
             <div class="countdown-unit">
@@ -208,12 +233,26 @@ function createCountdownCard(exam) {
     return card;
 }
 
-// 今日の日付を表示
+// 曜日を取得
+function getDayOfWeek(date) {
+    const days = ['日', '月', '火', '水', '木', '金', '土'];
+    return days[date.getDay()];
+}
+
+// 今日の日付を表示（曜日付き）
 function formatDate(date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
+    const dayOfWeek = getDayOfWeek(date);
+    return `${year}-${month}-${day} (${dayOfWeek})`;
+}
+
+// 試験日と曜日を表示（登録済み試験用）
+function formatExamDateWithDay(dateStr) {
+    const date = new Date(dateStr);
+    const dayOfWeek = getDayOfWeek(date);
+    return `${dateStr} (${dayOfWeek})`;
 }
 
 // TODAY'S MESSAGEを更新

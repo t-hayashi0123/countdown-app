@@ -8,8 +8,13 @@
 </head>
 <body>
     <div class="container">
-        <!-- 試験登録フォーム -->
-        <div class="form-section">
+        <!-- トグルボタン -->
+        <div class="toggle-section">
+            <button id="toggleFormBtn" class="btn-toggle" onclick="toggleForm()">登録フォーム ▼</button>
+        </div>
+
+        <!-- 試験登録フォーム（折りたたみ可能） -->
+        <div id="formSection" class="form-section" style="display: block;">
             <h1>試験登録</h1>
             <form id="examForm">
                 <div class="form-group">

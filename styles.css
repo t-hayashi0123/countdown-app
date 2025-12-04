@@ -17,7 +17,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    /* 上部がブラウザのアドレスバーに被らないよう余白を確保 */
+    padding: 32px 20px 20px 20px;
 }
 
 .container {
@@ -216,6 +217,9 @@ body {
     color: #4169e1;
     font-weight: 700;
     font-size: 96px;
+    /* 視認性のため数字は幅固定のフォントに近い表示にする */
+    font-family: 'Segoe UI', Tahoma, 'Meiryo', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
 }
 
