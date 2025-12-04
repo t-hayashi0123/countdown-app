@@ -5,13 +5,97 @@ const STORAGE_KEY = 'countdown_exams';
 
 // 初期化
 document.addEventListener('DOMContentLoaded', function() {
-    // 起動時はカウントダウン表示のみ更新
+    loadExams();
     updateDisplay();
+    setupFormListener();
     // 1分ごとに更新
     setInterval(updateDisplay, 60000);
 });
 
-// カウントダウン表示を更新
+// フォームリスナー設定
+function setupFormListener() {
+    const form = document.getElementById('examForm');
+    if (!form) return;
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        addExam();
+    });
+}
+
+// 試験を追加
+function addExam() {
+    const dateInput = document.getElementById('examDate');
+    const nameInput = document.getElementById('examName');
+    
+    const date = dateInput.value;
+    const name = nameInput.value;
+    
+    if (!date || !name) {
+        alert('試験日と試験名を入力してください');
+        return;
+    }
+    
+    // 既存の試験を取得
+    let exams = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    
+    // 最大10個チェック
+    if (exams.length >= 10) {
+        alert('試験は最大10個まで登録できます');
+        return;
+    }
+    
+    // 重複チェック
+    if (exams.some(e => e.date === date && e.name === name)) {
+        alert('同じ試験日・試験名は登録できません');
+        return;
+    }
+    
+    // 新規試験を追加
+    exams.push({
+        date: date,
+        name: name,
+        id: Date.now()
+    });
+    
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(exams));
+    dateInput.value = '';
+    nameInput.value = '';
+    loadExams();
+    updateDisplay();
+}
+
+// 試験を削除
+function deleteExam(id) {
+    let exams = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    exams = exams.filter(e => e.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(exams));
+    loadExams();
+    updateDisplay();
+}
+
+// 試験を読み込んで一覧を更新
+function loadExams() {
+    const exams = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    const examList = document.getElementById('registeredExams');
+    const examCount = document.getElementById('examCount');
+    
+    if (!examList || !examCount) return;
+    
+    examCount.textContent = exams.length;
+    examList.innerHTML = '';
+    
+    exams.sort((a, b) => new Date(a.date) - new Date(b.date));
+    
+    exams.forEach(exam => {
+        const li = document.createElement('li');
+        const dateWithDay = formatExamDateWithDay(exam.date);
+        li.innerHTML = `
+            <span>${dateWithDay} - ${exam.name}</span>
+            <button class="btn-delete" onclick="deleteExam(${exam.id})">削除</button>
+        `;
+        examList.appendChild(li);
+    });
+}
 function updateDisplay() {
     const exams = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     const container = document.getElementById('countdownContainer');
