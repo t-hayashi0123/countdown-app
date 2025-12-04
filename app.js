@@ -6,10 +6,14 @@ const STORAGE_KEY = 'countdown_exams';
 // 初期化
 document.addEventListener('DOMContentLoaded', function() {
     loadExams();
+    updateTodayDate();
     updateDisplay();
     setupFormListener();
     // 1分ごとに更新
-    setInterval(updateDisplay, 60000);
+    setInterval(() => {
+        updateTodayDate();
+        updateDisplay();
+    }, 60000);
 });
 
 // フォームリスナー設定
@@ -187,5 +191,18 @@ function formatExamDateWithDay(dateStr) {
     const date = new Date(dateStr);
     const dayOfWeek = getDayOfWeek(date);
     return `${dateStr} (${dayOfWeek})`;
+}
+
+// 今日の日付を表示エリアに反映
+function updateTodayDate() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const dayOfWeek = getDayOfWeek(today);
+    const todayDateElement = document.getElementById('todayDate');
+    if (todayDateElement) {
+        todayDateElement.textContent = `${year}-${month}-${day} (${dayOfWeek})`;
+    }
 }
 // (TODAY'S_MESSAGE functions removed)
