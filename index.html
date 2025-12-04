@@ -8,33 +8,6 @@
 </head>
 <body>
     <div class="container">
-        <!-- トグルボタン -->
-        <div class="toggle-section">
-            <button id="toggleFormBtn" type="button" class="btn-toggle" onclick="toggleForm()">登録フォーム ▼</button>
-        </div>
-
-        <!-- 試験登録フォーム（折りたたみ可能） -->
-        <div id="formSection" class="form-section" style="display: block;">
-            <h1>試験登録</h1>
-            <form id="examForm">
-                <div class="form-group">
-                    <label for="examDate">試験日 (YYYY-MM-DD):</label>
-                    <input type="date" id="examDate" required>
-                </div>
-                <div class="form-group">
-                    <label for="examName">試験名:</label>
-                    <input type="text" id="examName" placeholder="例: 英語" required>
-                </div>
-                <button type="submit" class="btn-add">登録</button>
-            </form>
-
-            <!-- 登録済み試験一覧 -->
-            <div id="examList" class="exam-list">
-                <h3>登録済み試験 (<span id="examCount">0</span>/10)</h3>
-                <ul id="registeredExams"></ul>
-            </div>
-        </div>
-
         <!-- カウントダウン表示エリア -->
         <div class="countdown-section">
             <h2>カウントダウン</h2>
@@ -42,8 +15,6 @@
                 <!-- JavaScriptで動的に生成 -->
             </div>
         </div>
-
-        <!-- (TODAY'S MESSAGE removed) -->
     </div>
 
     <script src="app.js"></script>
