@@ -275,33 +275,3 @@ body {
         font-size: 48px;
     }
 }
-
-/* 今日の日付/時刻（読みやすさ向上） */
-#todayDate,
-#todayDateText,
-#todayTime {
-    font-family: 'Noto Sans JP', 'Meiryo', 'Segoe UI', Tahoma, sans-serif;
-    color: #000;
-}
-
-#todayDate {
-    font-size: 22px;
-    font-weight: 700;
-}
-
-#todayDateText {
-    font-size: 22px;
-    font-weight: 700;
-}
-
-#todayTime {
-    font-size: 18px;
-    font-weight: 600;
-    margin-left: 6px;
-    color: #333;
-}
-
-@media (max-width: 600px) {
-    #todayDateText { font-size: 18px; }
-    #todayTime { font-size: 16px; }
-}
