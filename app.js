@@ -7,12 +7,14 @@ const STORAGE_KEY = 'countdown_exams';
 document.addEventListener('DOMContentLoaded', function() {
     loadExams();
     updateTodayDate();
+    updateTodayTime();
     updateDisplay();
     setupFormListener();
-    // 1分ごとに更新
+    // 1分ごとに更新（時刻は分単位で更新）
     setInterval(() => {
-        updateTodayDate();
+        updateTodayTime();
         updateDisplay();
+        updateTodayDate();
     }, 60000);
 });
 
@@ -200,9 +202,24 @@ function updateTodayDate() {
     const month = String(today.getMonth() + 1).padStart(2, '0');
     const day = String(today.getDate()).padStart(2, '0');
     const dayOfWeek = getDayOfWeek(today);
+    const todayDateText = document.getElementById('todayDateText');
     const todayDateElement = document.getElementById('todayDate');
-    if (todayDateElement) {
-        todayDateElement.textContent = `${year}-${month}-${day} (${dayOfWeek})`;
+    const text = `${year}-${month}-${day} (${dayOfWeek})`;
+    if (todayDateText) {
+        todayDateText.textContent = text;
+    } else if (todayDateElement) {
+        todayDateElement.textContent = text;
+    }
+}
+
+// 今日の時刻（HH:MM、秒なし）を反映
+function updateTodayTime() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const timeEl = document.getElementById('todayTime');
+    if (timeEl) {
+        timeEl.textContent = `${hours}:${minutes}`;
     }
 }
 // (TODAY'S_MESSAGE functions removed)
