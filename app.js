@@ -205,13 +205,10 @@ function updateTodayDate() {
     const todayDateText = document.getElementById('todayDateText');
     const todayDateElement = document.getElementById('todayDate');
     const text = `${year}-${month}-${day} (${dayOfWeek})`;
-    console.log('[debug] updateTodayDate ->', text);
     if (todayDateText) {
         todayDateText.textContent = text;
     } else if (todayDateElement) {
         todayDateElement.textContent = text;
-    } else {
-        console.warn('[debug] updateTodayDate: no target element found');
     }
 }
 
@@ -221,12 +218,8 @@ function updateTodayTime() {
     const hours = String(now.getHours()).padStart(2, '0');
     const minutes = String(now.getMinutes()).padStart(2, '0');
     const timeEl = document.getElementById('todayTime');
-    const text = `${hours}:${minutes}`;
-    console.log('[debug] updateTodayTime ->', text, 'elementExists=', !!timeEl);
     if (timeEl) {
-        timeEl.textContent = text;
-    } else {
-        console.warn('[debug] updateTodayTime: #todayTime not found');
+        timeEl.textContent = `${hours}:${minutes}`;
     }
 }
 // (TODAY'S_MESSAGE functions removed)
